@@ -35,7 +35,7 @@ e2e_tests_exclude_list_url: "< URL to list of testcases to be excluded >"
 Below variables will be used by the overall environment of the playbooks.
 
 ```
-workdir: <Directory to use for creating OCP configs>
+workdir: < Directory to use for creating OCP configs >
 e2e_tests_enabled: < Set to true to enable e2e tests playbook >
 ```
 
