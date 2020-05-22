@@ -3,6 +3,9 @@
 This repository consists of additional ansible playbooks for the following:
 
 1. Run e2e tests against an existing OCP4 cluster
+
+To-do list:
+
 2. Run scale tests against an existing OCP4 cluster
 3. Deploy Common Services
 4. Deploy Cloud Paks
@@ -14,29 +17,23 @@ This repository consists of additional ansible playbooks for the following:
 
 ## Set up variables
 
-Make use of the sample file at `examples/vars.yaml`. Modify the values as per your cluster.
+Make use of the sample file at `examples/e2e_vars.yaml`. Modify the values as per your cluster.
 
 ```
-cp examples/vars.yaml .
+cp examples/e2e_vars.yaml .
 ```
 
-## Use vars.yaml
+## Use e2e_vars.yaml
 
 This section sets the variables for the e2e playbook.
 
 ```
 #ocp-e2e vars
+e2e_tests_enabled: < Set to true to enable e2e tests playbook >
 test_dir: < Test directory path >
 e2e_tests_git: < Git repo url for the e2e tests >
 e2e_tests_git_branch: < Git repo branch for e2e tests >
 e2e_tests_exclude_list_url: "< URL to list of testcases to be excluded >"
-```
-
-Below variables will be used by the overall environment of the playbooks.
-
-```
-workdir: < Directory to use for creating OCP configs >
-e2e_tests_enabled: < Set to true to enable e2e tests playbook >
 ```
 
 ## Setting up inventory
@@ -53,7 +50,7 @@ cp examples/inventory .
 Once you have configured the vars & inventory file, run the playbook using:
 
 ```
-ansible-playbook  -i inventory -e @vars.yaml playbooks/main.yaml
+ansible-playbook  -i inventory -e @e2e_vars.yaml playbooks/main.yaml
 ```
 
 
