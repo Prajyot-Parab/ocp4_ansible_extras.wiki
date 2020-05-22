@@ -3,14 +3,14 @@
 This repository consists of additional ansible playbooks for the following:
 
 1. Run e2e tests against an existing OCP4 cluster
+2. Run scale tests against an existing OCP4 cluster
+3. Deploy Common Services
+4. Deploy Cloud Paks
+
 
 ## Assumptions:
 
- - A bastion node is already created where these playbooks would run.
- - The required services are configured on the bastion node eg: HTTP, HAProxy, DNS, DHCP, etc. This can also be achieved by using [ocp4-helpernode](https://github.com/RedHatOfficial/ocp4-helpernode) playbook.
- - The cluster nodes are already created.
  - A healthy OpenShift 4 cluster in running state.
- - These playbooks are supported to use with https://github.com/ppc64le/ocp4_upi_powervm only.
 
 ## Set up variables
 
