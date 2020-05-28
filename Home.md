@@ -25,7 +25,25 @@ cp examples/inventory .
 
 **IMPORTANT**: Run the playbooks by setting either all.yaml or specific playbook/variables environment file.
 
-## 1. Run specific playbook
+## 1. Run all playbooks
+
+### Setting up variables
+
+Make use of the sample file at `examples/all.yaml`. Modify the values as per your cluster.
+
+```
+cp examples/all.yaml .
+```
+
+#### Run the playbook
+
+Once you have configured the vars & inventory file, run the playbook using:
+
+```
+ansible-playbook  -i inventory -e @all.yaml playbooks/main.yaml
+```
+
+## 2. Run specific playbook
 
 ### Setting up variables
 
@@ -93,24 +111,6 @@ Once you have configured the vars & inventory file, run the playbook using:
 
 ```
 ansible-playbook  -i inventory -e @cs_vars.yaml playbooks/main.yaml
-```
-
-## 2. Run all playbooks
-
-### Setting up variables
-
-Make use of the sample file at `examples/all.yaml`. Modify the values as per your cluster.
-
-```
-cp examples/all.yaml .
-```
-
-#### Run the playbook
-
-Once you have configured the vars & inventory file, run the playbook using:
-
-```
-ansible-playbook  -i inventory -e @all.yaml playbooks/main.yaml
 ```
 
 License
