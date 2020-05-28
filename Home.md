@@ -23,12 +23,19 @@ Make use of sample file at `examples/inventory`.
 cp examples/inventory .
 ```
 
-## Setting up variables
+## 1. Run specific playbook
 
-### For multiple playbooks at once
-### Use bastion.yml
+### Setting up variables
 
-Make use of `group_vars/bastion.yml`. Modify the values as per your cluster.
+### e2e playbook
+
+Make use of the sample file at `examples/e2e_vars.yaml`. Modify the values as per your cluster.
+
+```
+cp examples/e2e_vars.yaml .
+```
+
+#### Use e2e_vars.yaml
 
 This section sets the variables for the e2e playbook.
 
@@ -42,6 +49,26 @@ e2e_tests_exclude_list_url: "< URL to list of testcases to be excluded >"
 e2e_upgrade_image: "< Cluster will be upgraded to this image by e2e >"
 golang_tarball: "< HTTP URL for golang tarball >"
 ```
+
+#### Run the playbook
+
+Once you have configured the vars & inventory file, run the playbook using:
+
+```
+ansible-playbook  -i inventory -e @e2e_vars.yaml playbooks/main.yaml
+```
+
+***
+
+### Common Services playbook
+
+Make use of the sample file at `examples/cs_vars.yaml`. Modify the values as per your cluster.
+
+```
+cp examples/cs_vars.yaml .
+```
+
+#### Use cs_vars.yaml
 
 This section sets the variables for the cs playbook.
 
@@ -58,43 +85,31 @@ odlm_method: < Set to true only when installing Common Services 3.3 using ODLM m
 storageclass_name: < StorageClass name > 
 ```
 
-### For specific playbook
-### e2e playbook
-
-Make use of the sample file at `examples/e2e_vars.yaml`. Modify the values as per your cluster.
-
-```
-cp examples/e2e_vars.yaml .
-```
-
-### Common Services playbook
-
-Make use of the sample file at `examples/cs_vars.yaml`. Modify the values as per your cluster.
-
-```
-cp examples/cs_vars.yaml .
-```
-
-## Run the playbook
+#### Run the playbook
 
 Once you have configured the vars & inventory file, run the playbook using:
 
-### Run multiple playbooks
-```
-ansible-playbook  -i inventory playbooks/main.yaml
-```
-
-### Run specific playbook
-### e2e
-```
-ansible-playbook  -i inventory -e @e2e_vars.yaml playbooks/main.yaml
-```
-
-### Common Services
 ```
 ansible-playbook  -i inventory -e @cs_vars.yaml playbooks/main.yaml
 ```
 
+## 2. Run all playbooks
+
+### Setting up variables
+
+Make use of the sample file at `examples/all.yaml`. Modify the values as per your cluster.
+
+```
+cp examples/all.yaml .
+```
+
+#### Run the playbook
+
+Once you have configured the vars & inventory file, run the playbook using:
+
+```
+ansible-playbook  -i inventory -e @all.yaml playbooks/main.yaml
+```
 
 License
 -------
