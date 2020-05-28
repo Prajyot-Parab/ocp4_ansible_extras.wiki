@@ -23,6 +23,8 @@ Make use of sample file at `examples/inventory`.
 cp examples/inventory .
 ```
 
+**IMPORTANT**: Run the playbooks by setting either all.yaml or specific playbook/variables environment file.
+
 ## 1. Run specific playbook
 
 ### Setting up variables
