@@ -80,8 +80,6 @@ cp examples/cs_vars.yaml .
 
 ***
 
-### Run the specific playbook
-
 Once you have configured the vars & inventory file, run the specific playbook using:
 
 ```
