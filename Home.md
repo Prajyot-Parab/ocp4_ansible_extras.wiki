@@ -45,40 +45,13 @@ ansible-playbook  -i inventory -e @all.yaml playbooks/main.yaml
 
 ## 2. Run specific playbook
 
-#### Setting up variables for e2e playbook
+#### Setting up variables for specific playbook
 
-Make use of the sample file at `examples/e2e_vars.yaml`. Modify the values as per your cluster.
-
-```
-cp examples/e2e_vars.yaml .
-```
-
-#### Use e2e_vars.yaml
-
-This section sets the variables for the e2e playbook.
+Make use of the sample file at `examples/<playbook_vars.yaml>`. Modify the values as per your cluster. For more information refer to examples.
 
 ```
-#ocp-e2e vars
-e2e_tests_enabled: < Set to true to enable e2e tests playbook >
-e2e_tests_dir: < Test directory path >
-e2e_tests_git: < Git repo url for the e2e tests >
-e2e_tests_git_branch: < Git repo branch for e2e tests >
-e2e_tests_exclude_list_url: "< URL to list of testcases to be excluded >"
-e2e_upgrade_image: "< Cluster will be upgraded to this image by e2e >"
-golang_tarball: "< HTTP URL for golang tarball >"
+cp examples/<playbook_vars.yaml> .
 ```
-
-***
-
-#### Setting up variables for Common Services playbook
-
-Make use of the sample file at `examples/cs_vars.yaml`. Modify the values as per your cluster.
-
-```
-cp examples/cs_vars.yaml .
-```
-
-***
 
 Once you have configured the vars & inventory file, run the specific playbook using:
 
