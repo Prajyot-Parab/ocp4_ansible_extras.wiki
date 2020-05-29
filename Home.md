@@ -96,12 +96,12 @@ This section sets the variables for the cs playbook.
 ## ocp-cs vars
 cs_install: < Set to true to enable Common Services playbook >
 cs_setup_dir:  < Setup directory path >
+cs_operator_name: < Name for operator subscription >
 cs_project_name: < Namespace for installing Common Services operators >
 cs_subscription_channel: < Update channel for operator subscription >
 cs_subscription_strategy: < Approval stragergy for operator subscription >
 cs_starting_csv: < Cluster Service Version for instaling Common Services >
 cs_operand_list: < List of Common Services Operators to install >
-odlm_method: < Set to true only when installing Common Services 3.3 using ODLM method >
 storageclass_name: < StorageClass name > 
 ```
 
