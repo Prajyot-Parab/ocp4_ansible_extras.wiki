@@ -27,7 +27,7 @@ cp examples/inventory .
 
 ## 1. Run all playbooks
 
-### Setting up variables
+#### Setting up variables
 
 Make use of the sample file at `examples/all.yaml`. Modify the values as per your cluster.
 
@@ -45,9 +45,7 @@ ansible-playbook  -i inventory -e @all.yaml playbooks/main.yaml
 
 ## 2. Run specific playbook
 
-### Setting up variables
-
-### e2e playbook
+#### Setting up variables for e2e playbook
 
 Make use of the sample file at `examples/e2e_vars.yaml`. Modify the values as per your cluster.
 
@@ -70,17 +68,9 @@ e2e_upgrade_image: "< Cluster will be upgraded to this image by e2e >"
 golang_tarball: "< HTTP URL for golang tarball >"
 ```
 
-#### Run the playbook
-
-Once you have configured the vars & inventory file, run the playbook using:
-
-```
-ansible-playbook  -i inventory -e @e2e_vars.yaml playbooks/main.yaml
-```
-
 ***
 
-### Common Services playbook
+#### Setting up variables for Common Services playbook
 
 Make use of the sample file at `examples/cs_vars.yaml`. Modify the values as per your cluster.
 
@@ -88,29 +78,14 @@ Make use of the sample file at `examples/cs_vars.yaml`. Modify the values as per
 cp examples/cs_vars.yaml .
 ```
 
-#### Use cs_vars.yaml
+***
 
-This section sets the variables for the cs playbook.
+### Run the specific playbook
 
-```
-## ocp-cs vars
-cs_install: < Set to true to enable Common Services playbook >
-cs_setup_dir:  < Setup directory path >
-cs_operator_name: < Name for operator subscription >
-cs_project_name: < Namespace for installing Common Services operators >
-cs_subscription_channel: < Update channel for operator subscription >
-cs_subscription_strategy: < Approval stragergy for operator subscription >
-cs_starting_csv: < Cluster Service Version for instaling Common Services >
-cs_operand_list: < List of Common Services Operators to install >
-storageclass_name: < StorageClass name > 
-```
-
-#### Run the playbook
-
-Once you have configured the vars & inventory file, run the playbook using:
+Once you have configured the vars & inventory file, run the specific playbook using:
 
 ```
-ansible-playbook  -i inventory -e @cs_vars.yaml playbooks/main.yaml
+ansible-playbook  -i inventory -e @<playbook_vars.yaml> playbooks/main.yaml
 ```
 
 License
